@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="siteTitle">СБП «МАНУЛ» — Офіційний вебпортал</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg-deep: #050811;
+  --bg-navy: #0a1224;
+  --bg-navy-2: #0f1b36;
+  --surface: rgba(13, 23, 45, 0.86);
+  --surface-elevated: rgba(18, 31, 59, 0.94);
+  --border-subtle: rgba(192, 204, 224, 0.16);
+  --border-gold: rgba(212, 175, 55, 0.42);
+  --text-white: #f8fafc;
+  --text-silver: #cbd5e1;
+  --text-muted: #94a3b8;
+  --gold: #d4af37;
+  --gold-bright: #f0cf65;
+  --silver: #cbd5e1;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.35);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-gold: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 14px 32px rgba(212, 175, 55, 0.12);
+  --transition: 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-white);
+  background:
+    radial-gradient(circle at 15% 8%, rgba(212, 175, 55, 0.11), transparent 34%),
+    radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.08), transparent 38%),
+    linear-gradient(180deg, #050811 0%, #091122 48%, #060b16 100%);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #0d1933 0%, #050811 100%);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__box {
+  text-align: center;
+}
+
+.preloader__emblem {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+}
+
+.preloader__line {
+  width: 140px;
+  height: 2px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: pulseLine 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseLine {
+  0%, 100% { transform: scaleX(0.5); opacity: 0.45; }
+  50% { transform: scaleX(1.1); opacity: 1; }
+}
+
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.garland {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  z-index: 45;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 12px;
+  background: linear-gradient(180deg, rgba(203, 213, 225, 0.22) 0 1px, transparent 2px);
+}
+
+.bulb {
+  position: relative;
+  width: 8px;
+  height: 12px;
+  border-radius: 0 0 6px 6px;
+  margin-top: 1px;
+  animation: twinkle 2.4s infinite ease-in-out;
+}
+
+.bulb::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  width: 4px;
+  height: 3px;
+  background: #94a3b8;
+  border-radius: 1px;
+}
+
+.bulb--gold {
+  background: #f5d061;
+  box-shadow: 0 0 10px rgba(245, 208, 97, 0.85);
+}
+
+.bulb--silver {
+  background: #e2e8f0;
+  box-shadow: 0 0 10px rgba(226, 232, 240, 0.8);
+  animation-delay: 0.8s;
+}
+
+.bulb--ice {
+  background: #7dd3fc;
+  box-shadow: 0 0 10px rgba(125, 211, 252, 0.75);
+  animation-delay: 1.6s;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 66px;
+  background: rgba(6, 11, 23, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.topbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-white);
+}
+
+.brand__badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.18), rgba(15, 27, 54, 0.9));
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.brand:hover .brand__badge {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand__name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-white);
+}
+
+.brand__sub {
+  font-size: 0.74rem;
+  color: var(--text-silver);
+  letter-spacing: 0.03em;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(15, 27, 54, 0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 3px 6px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-silver);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.lang-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: #060a14;
+}
+
+.lang-divider {
+  color: rgba(203, 213, 225, 0.35);
+  font-size: 0.78rem;
+  user-select: none;
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 27, 54, 0.85);
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+.burger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--gold-bright);
+  border-radius: 2px;
+}
+
+.layout {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr);
+  gap: 28px;
+  padding-top: 34px;
+  padding-bottom: 64px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 90px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sidebar__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+}
+
+.sidebar__close {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-silver);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.search-box__input {
+  width: 100%;
+  padding: 10px 34px 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(6, 11, 23, 0.85);
+  color: var(--text-white);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-box__input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+}
+
+.search-box__clear {
+  position: absolute;
+  right: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 0.82rem;
+}
+
+.search-results {
+  margin-bottom: 14px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(6, 11, 23, 0.92);
+  border: 1px solid var(--border-gold);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.1);
+  padding: 8px 6px;
+  color: var(--text-white);
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover {
+  color: var(--gold-bright);
+}
+
+.search-result-item small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-silver);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.nav-btn__num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 22px;
+}
+
+.nav-btn:hover {
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--text-white);
+  border-color: rgba(212, 175, 55, 0.22);
+  transform: translateX(3px);
+}
+
+.nav-btn.active {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+  color: var(--gold-bright);
+  border-color: var(--border-gold);
+  font-weight: 600;
+}
+
+.nav-btn.active .nav-btn__num {
+  color: var(--gold-bright);
+}
+
+.content {
+  min-width: 0;
+}
+
+.view-enter {
+  animation: fadeSlideIn 0.34s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gold);
+  background:
+    linear-gradient(135deg, rgba(10, 20, 42, 0.94) 0%, rgba(5, 9, 20, 0.97) 65%, rgba(25, 39, 71, 0.88) 100%);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-card), var(--shadow-gold);
+  margin-bottom: 28px;
+}
+
+.hero__winter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  margin-bottom: 18px;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.hero__logo-box {
+  width: 128px;
+  height: 128px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, rgba(240, 207, 101, 0.2), rgba(7, 13, 27, 0.95));
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 24px rgba(212, 175, 55, 0.14);
+}
+
+.hero__title {
+  margin: 0 0 12px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--text-white);
+}
+
+.hero__title span {
+  color: var(--gold-bright);
+}
+
+.hero__lead {
+  margin: 0 0 24px;
+  font-size: 1.04rem;
+  color: var(--text-silver);
+  max-width: 70ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: #060a14;
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
+}
+
+.btn--gold:hover {
+  box-shadow: 0 12px 26px rgba(240, 207, 101, 0.36);
+}
+
+.btn--ghost {
+  background: rgba(15, 27, 54, 0.8);
+  color: var(--text-white);
+  border-color: var(--border-subtle);
+}
+
+.btn--ghost:hover {
+  border-color: var(--border-gold);
+  color: var(--gold-bright);
+}
+
+.btn--sm {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header__kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+
+.section-header__title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-card), 0 0 24px rgba(212, 175, 55, 0.12);
+}
+
+.card__title {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.card__text {
+  margin: 0;
+  color: var(--text-silver);
+  font-size: 0.94rem;
+}
+
+.doc-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 30px 32px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+}
+
+.doc-sheet__body h2 {
+  margin: 0 0 14px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+  color: var(--gold-bright);
+}
+
+.doc-sheet__body h3 {
+  margin: 24px 0 10px;
+  font-size: 1.16rem;
+  color: var(--text-white);
+  border-left: 3px solid var(--gold);
+  padding-left: 12px;
+}
+
+.doc-sheet__body h4 {
+  margin: 18px 0 8px;
+  font-size: 1rem;
+  color: var(--gold-bright);
+}
+
+.doc-sheet__body p {
+  margin: 0 0 12px;
+  color: var(--text-silver);
+  font-size: 0.96rem;
+}
+
+.doc-sheet__body ol,
+.doc-sheet__body ul {
+  margin: 8px 0 16px;
+  padding-left: 22px;
+  color: var(--text-silver);
+}
+
+.doc-sheet__body li {
+  margin-bottom: 6px;
+}
+
+.callout-rp {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  color: var(--text-silver);
+  font-size: 0.88rem;
+}
+
+.callout-rp strong {
+  color: var(--gold-bright);
+}
+
+.placeholder-box {
+  text-align: center;
+  padding: 46px 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(11, 20, 39, 0.82);
+  border: 1px dashed rgba(203, 213, 225, 0.32);
+}
+
+.placeholder-box__badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(203, 213, 225, 0.12);
+  color: var(--gold-bright);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.placeholder-box__hint {
+  margin: 0 auto;
+  max-width: 52ch;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.reader-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.16), rgba(15, 27, 54, 0.92));
+  border: 1px solid var(--border-gold);
+}
+
+.reader-banner__tag {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.reader-banner__btns {
+  display: flex;
+  gap: 8px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.12);
+  font-size: 0.92rem;
+}
+
+th {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+td {
+  color: var(--text-silver);
+}
+
+.footer {
+  position: relative;
+  z-index: 5;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(5, 9, 18, 0.92);
+  padding: 24px 0;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer__note {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  max-width: 76ch;
+}
+
+.footer__meta {
+  color: var(--silver);
+  font-size: 0.84rem;
+}
+
+.scroll-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: #060a14;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all var(--transition);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding-top: 24px;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(320px, 86vw);
+    max-width: none;
+    z-index: 300;
+    border-radius: 0 18px 18px 0;
+    transform: translateX(-105%);
+    transition: transform var(--transition);
+    overflow-y: auto;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar__close {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero__logo-box {
+    margin: 0 auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 26px 20px;
+  }
+
+  .doc-sheet {
+    padding: 20px 18px;
+  }
+
+  .brand__sub {
+    display: none;
+  }
+}
+
+@media print {
+  .topbar,
+  .sidebar,
+  .garland,
+  .snow-canvas,
+  .footer,
+  .scroll-top,
+  .reader-banner__btns {
+    display: none !important;
+  }
+
+  .layout {
+    display: block;
+    padding: 0;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .doc-sheet {
+    border: none;
+    box-shadow: none;
+    color: #000;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__box">
+      <div class="preloader__emblem">СБП «МАНУЛ»</div>
+      <div class="preloader__line"></div>
+    </div>
+  </div>
+
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand__badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+            <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" stroke="currentColor" stroke-width="2.2" fill="rgba(212,175,55,0.10)" />
+            <polygon points="32,9 51,20 51,44 32,55 13,44 13,20" stroke="rgba(203,213,225,0.45)" stroke-width="1.2" />
+            <path d="M20 41L24 22L32 32L40 22L44 41" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="26" cy="28" r="1.6" fill="#f8fafc" />
+            <circle cx="38" cy="28" r="1.6" fill="#f8fafc" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name" data-i18n="brandName">СБП «МАНУЛ»</span>
+          <span class="brand__sub" data-i18n="brandSub">Приватна організація • RP-портал</span>
+        </span>
+      </a>
+
+      <div class="topbar__actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="uk">UA</button>
+          <span class="lang-divider">|</span>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+
+        <button type="button" class="burger" id="burgerBtn" aria-label="Меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout container">
+    <aside class="sidebar" id="sidebar" aria-label="Навігація по розділах">
+      <div class="sidebar__head">
+        <span class="sidebar__title" data-i18n="navHeading">Розділи порталу</span>
+        <button type="button" class="sidebar__close" id="sidebarClose" aria-label="Закрити меню">✕</button>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="docSearchInput" class="search-box__input" data-i18n-placeholder="searchPlaceholder" placeholder="Пошук за документами..." />
+        <button type="button" id="clearSearchBtn" class="search-box__clear" title="Очистити">✕</button>
+      </div>
+      <div id="searchResults" class="search-results hidden"></div>
+
+      <nav class="nav-list" id="navList"></nav>
+    </aside>
+
+    <main class="content" id="mainContent">
+      <div id="readerBanner" class="reader-banner hidden">
+        <div>
+          <span class="reader-banner__tag" data-i18n="readerModeTag">Режим окремого перегляду документа</span>
+          <strong id="readerDocTitle"></strong>
+        </div>
+        <div class="reader-banner__btns">
+          <button type="button" class="btn btn--ghost btn--sm" id="printDocBtn" data-i18n="printBtn">Друк</button>
+          <button type="button" class="btn btn--gold btn--sm" id="exitReaderBtn" data-i18n="backToPortalBtn">Усі розділи</button>
+        </div>
+      </div>
+
+      <div id="viewContainer" class="view-enter"></div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong data-i18n="brandName">СБП «МАНУЛ»</strong>
+        <p class="footer__note" data-i18n="footerDisclaimer">
+          Внутрішні RP-матеріали вигаданого рольового середовища сервера. Не є реальними юридичними повноваженнями чи офіційною державною структурою.
+        </p>
+      </div>
+      <div class="footer__meta">
+        <span data-i18n="winterEdition">Зимове видання • GitHub Pages Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top" aria-label="Нагору" title="Нагору">↑</button>
+
+  <script>
+const PORTAL_DATA = {
+  ui: {
+    uk: {
+      siteTitle: "СБП «МАНУЛ» — Офіційний вебпортал",
+      brandName: "СБП «МАНУЛ»",
+      brandSub: "Приватна організація • RP-портал",
+      navHeading: "Розділи порталу",
+      searchPlaceholder: "Пошук за документами...",
+      noSearchResults: "Збігів у доданих документах не знайдено.",
+      readerModeTag: "Режим окремого перегляду документа",
+      openStandaloneBtn: "Відкрити документ окремо",
+      printBtn: "Друк",
+      backToPortalBtn: "Усі розділи",
+      winterBadge: "Зимовий RP-випуск • СБП «МАНУЛ»",
+      heroLead: "СБП «МАНУЛ» — приватна організація, що здійснює допоміжну діяльність, співпрацює з державними структурами та виконує завдання в межах рольового середовища сервера.",
+      heroBtnDocs: "Перейти до документів",
+      heroBtnAbout: "Що таке СБП?",
+      homeNewsTitle: "Останні новини",
+      homeLeaderTitle: "Інформація про керівництво",
+      homeQuickDocsTitle: "Основні документи СБП",
+      placeholderBadge: "Документ буде додано пізніше",
+      placeholderHint: "Матеріал для цього розділу ще не надано. Нові документи додаються без змін структури та лише з офіційних матеріалів організації.",
+      rpNoticeLabel: "Примітка щодо RP-середовища:",
+      rpNoticeText: "Ці документи є правилами вигаданого RP-середовища та не є реальними юридичними повноваженнями або дозволом на дії поза грою. Внутрішні RP-положення діють виключно в межах сервера з дотриманням його правил.",
+      footerDisclaimer: "Внутрішні RP-матеріали вигаданого рольового середовища сервера. Не є реальними юридичними повноваженнями чи офіційною державною структурою.",
+      winterEdition: "Зимове видання • GitHub Pages Ready"
+    },
+    ru: {
+      siteTitle: "СБП «МАНУЛ» — Официальный веб-портал",
+      brandName: "СБП «МАНУЛ»",
+      brandSub: "Частная организация • RP-портал",
+      navHeading: "Разделы портала",
+      searchPlaceholder: "Поиск по документам...",
+      noSearchResults: "Совпадений в добавленных документах не найдено.",
+      readerModeTag: "Режим отдельного просмотра документа",
+      openStandaloneBtn: "Открыть документ отдельно",
+      printBtn: "Печать",
+      backToPortalBtn: "Все разделы",
+      winterBadge: "Зимний RP-выпуск • СБП «МАНУЛ»",
+      heroLead: "СБП «МАНУЛ» — частная организация, осуществляющая вспомогательную деятельность, сотрудничающая с государственными структурами и выполняющая задачи в рамках ролевой среды сервера.",
+      heroBtnDocs: "Перейти к документам",
+      heroBtnAbout: "Что такое СБП?",
+      homeNewsTitle: "Последние новости",
+      homeLeaderTitle: "Информация о руководстве",
+      homeQuickDocsTitle: "Основные документы СБП",
+      placeholderBadge: "Документ будет додано пізніше",
+      placeholderHint: "Материал для этого раздела ещё не предоставлен. Новые документы добавляются без изменения структуры и только из материалов организации.",
+      rpNoticeLabel: "Примечание об RP-среде:",
+      rpNoticeText: "Эти документы являются правилами вымышленной RP-среды и не представляют собой реальных юридических полномочий или разрешения на действия вне игры. Внутренние RP-положения действуют исключительно в рамках сервера с соблюдением его правил.",
+      footerDisclaimer: "Внутренние RP-материалы вымышленной ролевой среды сервера. Не являются реальными юридическими полномочий или официальной государственной структурой.",
+      winterEdition: "Зимнее издание • GitHub Pages Ready"
+    }
+  },
+  sections: [
+    { id: "home", num: "01", title: { uk: "Головна сторінка", ru: "Главная страница" } },
+    { id: "about", num: "02", title: { uk: "Що таке СБП?", ru: "Что такое СБП?" } },
+    { id: "rp-terms", num: "03", title: { uk: "РП-терміни", ru: "РП-термины" } },
+    { id: "jurisdiction", num: "04", title: { uk: "Юрисдикція СБП", ru: "Юрисдикция СБП" } },
+    { id: "general-allowance", num: "05", title: { uk: "Загальна дозволеність найманців", ru: "Общая дозволенность наёмников" } },
+    { id: "strategic", num: "06", title: { uk: "Стратегічні та оперативні положення", ru: "Стратегические и оперативные положения" } },
+    { id: "legal", num: "07", title: { uk: "Юридичні положення", ru: "Юридические положения" } },
+    { id: "allowance", num: "08", title: { uk: "Дозволеність найманців", ru: "Дозволенность наёмников" } },
+    { id: "chbg", num: "09", title: { uk: "ЧБГ — надзвичайна бойова готовність", ru: "ЧБГ — чрезвычайная боевая готовность" } },
+    { id: "structure", num: "10", title: { uk: "Структура та звання", ru: "Структура и звания" } },
+    { id: "leadership", num: "11", title: { uk: "Керівництво", ru: "Руководство" } },
+    { id: "news", num: "12", title: { uk: "Новини", ru: "Новости" } },
+    { id: "contacts", num: "13", title: { uk: "Контакти", ru: "Контакты" } }
+  ],
+  documents: {
+    about: {
+      docCode: "ДОКУМЕНТ №1",
+      title: { uk: "Що таке СБП?", ru: "Что такое СБП?" },
+      html: {
+        uk: `
+          <h2>Що таке СБП?</h2>
+          <p>СБП — приватна організація, яка допомагає державним структурам сервера.</p>
+          <p>Діяльність організації поділяється на два напрямки:</p>
+          <h3>1. Особиста робота</h3>
+          <p>Особиста робота — це добровільне бажання найманця допомогти певній державній структурі без отримання грошової винагороди.</p>
+          <p>Якісне виконання такої роботи може зараховуватися як один бал для підвищення звання найманця СБП.</p>
+          <p>При цьому державні структури не виплачують винагороду за таку допомогу.</p>
+          <h3>2. Замовна робота</h3>
+          <p>Замовна робота — це виконання завдань за замовленням певної державної структури або осіб, які мають конфлікт з організованими злочинними угрупованнями.</p>
+          <p>Умови такої роботи визначаються домовленістю із замовником та передбаченою грошовою винагородою.</p>
+        `,
+        ru: `
+          <h2>Что такое СБП?</h2>
+          <p>СБП — частная организация, которая помогает государственным структурам сервера.</p>
+          <p>Деятельность организации разделяется на два направления:</p>
+          <h3>1. Личная работа</h3>
+          <p>Личная работа — это добровольное желание наёмника помочь определённой государственной структуре без получения денежного вознаграждения.</p>
+          <p>Качественное выполнение такой работы может засчитываться как один балл для повышения звания наёмника СБП.</p>
+          <p>При этом государственные структуры не выплачивают вознаграждение за такую помощь.</p>
+          <h3>2. Заказная работа</h3>
+          <p>Заказная работа — это выполнение заданий по заказу определённой государственной структуры или лиц, которые находятся в конфликте с организованными преступными группировками.</p>
+          <p>Условия такой работы определяются договорённостью с заказчиком и предусмотренным денежным вознаграждением.</p>
+        `
+      }
+    },
+    "rp-terms": {
+      docCode: "ДОКУМЕНТ №2",
+      title: { uk: "РП-терміни", ru: "РП-термины" },
+      html: {
+        uk: `
+          <h2>Частина 1 | РП-терміни</h2>
+          <p>Кожен найманець на службі зобов'язаний мати під рукою перелік RP-термінів на випадок, коли RP-дія в голосовому чаті не може бути повноцінно представлена через шум або інші причини.</p>
+          <h3>РП-дії та їхнє призначення:</h3>
+          <h4>Захоплення / штурм:</h4>
+          <ol>
+            <li>RP-позначення підготовки до виконання дії.</li>
+            <li>RP-позначення спорядження та готовності до взаємодії.</li>
+            <li>RP-позначення фізичної взаємодії з персонажем.</li>
+            <li>RP-позначення взаємодії з дверима, автомобілем та іншими об'єктами.</li>
+            <li>RP-позначення взаємодії із затриманим персонажем.</li>
+          </ol>
+        `,
+        ru: `
+          <h2>Часть 1 | РП-термины</h2>
+          <p>Каждый наёмник на службе обязан иметь при себе перечень RP-терминов на случай, когда RP-действие в голосовом чате не может быть полноценно представлено из-за шума или других причин.</p>
+          <h3>РП-действия и их предназначение:</h3>
+          <h4>Захват / штурм:</h4>
+          <ol>
+            <li>RP-обозначение подготовки к выполнению действия.</li>
+            <li>RP-обозначение экипировки и готовности к взаимодействию.</li>
+            <li>RP-обозначение физического взаимодействия с персонажем.</li>
+            <li>RP-обозначение взаимодействия с дверями, автомобилем и другими объектами.</li>
+            <li>RP-обозначение взаимодействия с задержанным персонажем.</li>
+          </ol>
+        `
+      }
+    },
+    jurisdiction: {
+      docCode: "ДОКУМЕНТ №3",
+      title: { uk: "Юрисдикція СБП", ru: "Юрисдикция СБП" },
+      html: {
+        uk: `
+          <h2>Юрисдикція СБП</h2>
+          <p>Юрисдикція — це сфера діяльності, яку структура зобов'язана виконувати та яка є її основним призначенням.</p>
+          <h3>I. Допомога державним фракціям</h3>
+          <p>Допомога державним фракціям є основним напрямком діяльності СБП та має найвищий пріоритет.</p>
+          <p>Допомога ґрунтується на добровільному бажанні найманця («МАНУЛ»).</p>
+          <p>Якщо найманець відмовляється від допомоги, його рішення має силу відповідно до пункту 1.0 правил СБП про відмову від виконання допоміжної діяльності без окремого наказу вищого керівництва.</p>
+          <p>Інші найманці не мають права примушувати його до такої діяльності.</p>
+          <h3>II. Протидія небезпечним організованим угрупованням</h3>
+          <p>СБП може брати участь у RP-заходах, спрямованих на запобігання небезпечній діяльності організованих злочинних угруповань.</p>
+          <p>Основна мета — зменшення загроз для ігрового середовища та допомога державним структурам.</p>
+          <p>У разі виявлення небезпечної групи СБП може взаємодіяти з державними фракціями, а затримані персонажі передаються відповідним державним структурам згідно з правилами сервера.</p>
+          <p>Найманці можуть звертатися до державних структур безпеки сервера по допомогу та координацію.</p>
+          <h3>III. Спостереження за корупцією</h3>
+          <p>СБП допомагає державним фракціям та може здійснювати спостереження за їхньою діяльністю в межах RP-сценаріїв.</p>
+          <p>Спостереження може стосуватися працівників державних фракцій незалежно від посади чи статусу.</p>
+          <p>У разі виявлення можливих порушень найманці можуть збирати RP-докази, дотримуючись правил сервера та рольового процесу.</p>
+        `,
+        ru: `
+          <h2>Юрисдикция СБП</h2>
+          <p>Юрисдикция — это сфера деятельности, которую структура обязана выполнять и которая является её основным предназначением.</p>
+          <h3>I. Помощь государственным фракциям</h3>
+          <p>Помощь государственным фракциям является основным направлением деятельности СБП и имеет наивысший приоритет.</p>
+          <p>Помощь основывается на добровольном желании наёмника («МАНУЛ»).</p>
+          <p>Если наёмник отказывается от помощи, его решение имеет силу в соответствии с пунктом 1.0 правил СБП об отказе от выполнения вспомогательной деятельности без отдельного приказа высшего руководства.</p>
+          <p>Другие наёмники не имеют права принуждать его к такой деятельности.</p>
+          <h3>II. Противодействие опасным организованным группировкам</h3>
+          <p>СБП может участвовать в RP-мероприятиях, направленных на предотвращение опасной деятельности организованных преступных группировок.</p>
+          <p>Основная цель — снижение угроз для игровой среды и помощь государственным структурам.</p>
+          <p>При обнаружении опасной группы СБП может взаимодействовать с государственными фракциями, а задержанные персонажи передаются соответствующим государственным структурам согласно правилам сервера.</p>
+          <p>Наёмники могут обращаться к государственным структурам безопасности сервера за помощью и координацией.</p>
+          <h3>III. Наблюдение за коррупцией</h3>
+          <p>СБП помогает государственным фракциям и может осуществлять наблюдение за их деятельностью в рамках RP-сценариев.</p>
+          <p>Наблюдение может касаться сотрудников государственных фракций независимо от должности или статуса.</p>
+          <p>При обнаружении возможных нарушений наёмники могут собирать RP-доказательства, соблюдая правила сервера и ролевой процесс.</p>
+        `
+      }
+    },
+    "general-allowance": {
+      docCode: "ДОКУМЕНТ №4",
+      title: { uk: "Загальна дозволеність найманців СБП «МАНУЛ»", ru: "Общая дозволенность наёмников СБП «МАНУЛ»" },
+      html: {
+        uk: `
+          <h2>Загальна дозволеність найманців СБП «МАНУЛ»</h2>
+          <p>Дозволеність — це перелік внутрішніх RP-правил і можливостей, які визначають межі діяльності найманців організації.</p>
+          <p>Усі найманці СБП «МАНУЛ» виконують відповідальну роботу в межах замовної допомоги. Для цього організація встановлює окремі внутрішні правила, спрямовані на безпеку, координацію та ефективність роботи.</p>
+          <h3>I. Загальні стратегічні та оперативні положення</h3>
+          <p>1.1. Найманець має право на самозахист у межах RP-сценарію, якщо на нього здійснюється напад. Усі дії повинні відповідати правилам сервера.</p>
+          <p>1.2. Під час виконання завдань найманці можуть використовувати дозволені сервером засоби пошуку, ідентифікації та взаємодії з персонажами. Усі такі дії повинні бути частиною належно відіграного RP-процесу.</p>
+          <p>1.3. Якщо відбувається конфлікт за участю організованого угруповання, СБП може долучитися до RP-ситуації та передати зібрану інформацію відповідним державним структурам.</p>
+          <p>1.4. У разі конфліктної поведінки цивільного персонажа найманець повинен дотримуватися правил сервера, діяти пропорційно ситуації та не допускати безпідставного застосування сили.</p>
+          <p>1.5. Якщо персонаж демонструє небезпечну поведінку, взаємодія з ним відбувається виключно в межах правил сервера та дозволених RP-механік.</p>
+          <p>1.5.5. Особливі ситуації, пов'язані із загрозою найманцю, повинні розглядатися відповідно до правил сервера та конкретного RP-сценарію.</p>
+          <p>1.6. Під час великих RP-заходів, спеціальних сценаріїв та інших організованих подій усі учасники зобов'язані дотримуватися встановлених правил та відповідально ставитися до взаємодії з іншими персонажами.</p>
+          <p>1.7. Якщо працівник державної структури підозрюється в порушенні правил сервера, СБП може передати відповідні матеріали керівництву або уповноваженим представникам сервера.</p>
+          <p>1.8. Правила щодо зовнішнього вигляду, спорядження та його використання визначаються внутрішнім RP-статутом і правилами сервера.</p>
+          <p>1.9. Усі конфліктні ситуації мають вирішуватися в межах RP-механік, без порушення правил сервера та без самостійного проголошення найманцями необмежених повноважень.</p>
+          <h3>II. Внутрішні юридичні положення</h3>
+          <p>2.0. Під час особливих RP-заходів і сценаріїв найманці зобов'язані дотримуватися правил сервера. Внутрішній статус СБП не звільняє учасників від відповідальності за порушення правил.</p>
+          <p>До таких порушень належать:</p>
+          <ol>
+            <li>Порушення правил сервера.</li>
+            <li>Перевищення внутрішніх RP-повноважень.</li>
+            <li>Безпідставна агресивна поведінка щодо інших персонажів.</li>
+            <li>Неправомірне використання ігрових механік.</li>
+            <li>Недбале виконання внутрішніх обов'язків.</li>
+            <li>Порушення правил взаємодії з іншими гравцями.</li>
+            <li>Безпідставне обмеження свободи іншого персонажа поза межами дозволеного RP-сценарію.</li>
+          </ol>
+          <p>Додаток: рішення про особливий режим готовності СБП може приймати лише керівник СБП «МАНУЛ» у межах ігрового сценарію. Детальний порядок має бути визначений окремим внутрішнім документом.</p>
+          <p>2.1. Керівництво СБП може готувати внутрішні RP-документи щодо взаємодії з державними структурами. Такі документи не скасовують правил сервера та не створюють реальних юридичних повноважень.</p>
+          <p>2.2. Найманець може працювати в приватній організації СБП «МАНУЛ» та одночасно обіймати посаду в державній структурі, якщо це дозволено правилами сервера та відповідними фракційними правилами.</p>
+          <p>2.3. Внутрішній статус найманця не надає йому абсолютного імунітету від перевірок, затримання або інших RP-процедур. Усі процедури повинні відповідати правилам сервера.</p>
+          <p>2.4. Взаємодія з приватною власністю та іншими персонажами можлива лише в межах дозволених ігрових механік та RP-сценаріїв.</p>
+          <p>2.5. У небезпечних RP-ситуаціях найманці повинні чітко формулювати свої вимоги та дотримуватися правил комунікації сервера.</p>
+          <p>2.6. Опитування персонажів і збір інформації проводяться в межах RP-сценарію та правил сервера.</p>
+          <p>2.7. Агентурні та рольові сценарії можуть використовувати вигадані ігрові образи лише за умови дотримання правил сервера та без використання реальних персональних даних інших гравців.</p>
+          <h3>III. Дозволеність найманців</h3>
+          <p>2.7. Найманець може відмовитися від допомоги державній структурі або серверу з особистих причин, а також від замовної роботи, якщо вона суперечить внутрішнім правилам СБП.</p>
+          <p>2.8. Найманець може зберігати конфіденційність внутрішньої інформації СБП. На запити щодо діяльності організації він може направляти інших персонажів до керівництва СБП від звання майора та вище.</p>
+          <p>2.9. Найманці можуть співпрацювати з державними структурами різних серверів, якщо це не суперечить правилам відповідних серверів.</p>
+          <p>3.0. Будь-який найманець незалежно від звання може припинити контракт із СБП та повернутися до статусу звичайного цивільного персонажа. Подальша діяльність такого персонажа регулюється загальними правилами сервера. Максимальний термін виходу за внутрішньою процедурою — один реальний день.</p>
+        `,
+        ru: `
+          <h2>Общая дозволенность наёмников СБП «МАНУЛ»</h2>
+          <p>Дозволенность — это перечень внутренних RP-правил и возможностей, которые определяют границы деятельности наёмников организации.</p>
+          <p>Все наёмники СБП «МАНУЛ» выполняют ответственную работу в рамках заказной помощи. Для этого организация устанавливает отдельные внутренние правила, направленные на безопасность, координацию и эффективность работы.</p>
+          <h3>I. Общие стратегические и оперативные положения</h3>
+          <p>1.1. Наёмник имеет право на самозащиту в рамках RP-сценария, если на него совершается нападение. Все действия должны соответствовать правилам сервера.</p>
+          <p>1.2. Во время выполнения заданий наёмники могут использовать разрешённые сервером средства поиска, идентификации и взаимодействия с персонажами. Все такие действия должны быть частью должным образом отыгранного RP-процесса.</p>
+          <p>1.3. Если происходит конфликт с участием организованной группировки, СБП может присоединиться к RP-ситуации и передать собранную информацию соответствующим государственным структурам.</p>
+          <p>1.4. В случае конфликтного поведения гражданского персонажа наёмник должен соблюдать правила сервера, действовать соразмерно ситуации и не допускать необоснованного применения силы.</p>
+          <p>1.5. Если персонаж демонстрирует опасное поведение, взаимодействие с ним происходит исключительно в рамках правил сервера и разрешённых RP-механик.</p>
+          <p>1.5.5. Особые ситуации, связанные с угрозой наёмнику, должны рассматриваться в соответствии с правилами сервера и конкретным RP-сценарием.</p>
+          <p>1.6. Во время крупных RP-мероприятий, специальных сценариев и других организованных событий все участники обязаны соблюдать установленные правила и ответственно относиться к взаимодействию с другими персонажами.</p>
+          <p>1.7. Если сотрудник государственной структуры подозревается в нарушении правил сервера, СБП может передать соответствующие материалы руководству или уполномоченным представителям сервера.</p>
+          <p>1.8. Правила внешнего вида, экипировки и её использования определяются внутренним RP-уставом и правилами сервера.</p>
+          <p>1.9. Все конфликтные ситуации должны решаться в рамках RP-механик, без нарушения правил сервера и без самостоятельного объявления наёмниками неограниченных полномочий.</p>
+          <h3>II. Внутренние юридические положения</h3>
+          <p>2.0. Во время особых RP-мероприятий и сценариев наёмники обязаны соблюдать правила сервера. Внутренний статус СБП не освобождает участников от ответственности за нарушение правил.</p>
+          <p>К таким нарушениям относятся:</p>
+          <ol>
+            <li>Нарушение правил сервера.</li>
+            <li>Превышение внутренних RP-повноважень.</li>
+            <li>Необоснованное агрессивное поведение по отношению к другим персонажам.</li>
+            <li>Неправомерное использование игровых механик.</li>
+            <li>Небрежное исполнение внутренних обязанностей.</li>
+            <li>Нарушение правил взаимодействия с другими игроками.</li>
+            <li>Необоснованное ограничение свободы другого персонажа за пределами разрешённого RP-сценария.</li>
+          </ol>
+          <p>Дополнение: решение об особом режиме готовности СБП может принимать только руководитель СБП «МАНУЛ» в рамках игрового сценария. Подробный порядок должен быть определён отдельным внутренним документом.</p>
+          <p>2.1. Руководство СБП может готовить внутренние RP-документы по взаимодействию с государственными структурами. Такие документы не отменяют правила сервера и не создают реальных юридических полномочий.</p>
+          <p>2.2. Наёмник может работать в частной организации СБП «МАНУЛ» и одновременно занимать должность в государственной структуре, если это разрешено правилами сервера и соответствующими фракционными правилами.</p>
+          <p>2.3. Внутренний статус наёмника не предоставляет ему абсолютного иммунитета от проверок, задержания или других RP-процедур. Все процедуры должны соответствовать правилам сервера.</p>
+          <p>2.4. Взаимодействие с частной собственностью и другими персонажами возможно только в рамках разрешённых игровых механик и RP-сценариев.</p>
+          <p>2.5. В опасных RP-ситуациях наёмники должны чётко формулировать свои требования и соблюдать правила коммуникации сервера.</p>
+          <p>2.6. Опрос персонажей и сбор информации проводяться в рамках RP-сценария и правил сервера.</p>
+          <p>2.7. Агентурные и ролевые сценарии могут использовать вымышленные игровые образы только при условии соблюдения правил сервера и без использования реальных персональных данных других игроков.</p>
+          <h3>III. Дозволенность наёмников</h3>
+          <p>2.7. Наёмник может отказаться от помощи государственной структуре или серверу по личным причинам, а также от заказной работы, если она противоречит внутренним правилам СБП.</p>
+          <p>2.8. Наёмник может сохранять конфиденциальность внутренней информации СБП. На вопросы о деятельности организации он может направлять других персонажей к руководству СБП от звания майора и выше.</p>
+          <p>2.9. Наёмники могут сотрудничать с государственными структурами разных серверов, если это не противоречит правилам соответствующих серверов.</p>
+          <p>3.0. Любой наёмник независимо от звания может прекратить контракт с СБП и вернуться к статусу обычного гражданского персонажа. Дальнейшая деятельность такого персонажа регулируется общими правилами сервера. Максимальный срок выхода по внутренней процедуре — один реальный день.</p>
+        `
+      }
+    }
+  }
+};
+
+  </script>
+  <script>
+(() => {
+  const STORAGE_LANG_KEY = "sbp_manul_lang";
+  let currentLang = localStorage.getItem(STORAGE_LANG_KEY) === "ru" ? "ru" : "uk";
+  let currentSection = "home";
+  let standaloneDocMode = false;
+
+  const viewContainer = document.getElementById("viewContainer");
+  const navList = document.getElementById("navList");
+  const sidebar = document.getElementById("sidebar");
+  const burgerBtn = document.getElementById("burgerBtn");
+  const sidebarClose = document.getElementById("sidebarClose");
+  const docSearchInput = document.getElementById("docSearchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  const searchResults = document.getElementById("searchResults");
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+  const readerBanner = document.getElementById("readerBanner");
+  const readerDocTitle = document.getElementById("readerDocTitle");
+  const exitReaderBtn = document.getElementById("exitReaderBtn");
+  const printDocBtn = document.getElementById("printDocBtn");
+
+  function t(key) {
+    return (PORTAL_DATA.ui[currentLang] && PORTAL_DATA.ui[currentLang][key]) || PORTAL_DATA.ui.uk[key] || "";
+  }
+
+  function applyStaticTranslations() {
+    document.documentElement.lang = currentLang === "ru" ? "ru" : "uk";
+    document.title = t("siteTitle");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      el.textContent = t(key);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      el.setAttribute("placeholder", t(key));
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+    });
+  }
+
+  function renderNav() {
+    navList.innerHTML = PORTAL_DATA.sections
+      .map((sec) => {
+        const isActive = sec.id === currentSection;
+        return `
+          <button type="button" class="nav-btn ${isActive ? "active" : ""}" data-nav="${sec.id}">
+            <span class="nav-btn__num">${sec.num}</span>
+            <span>${sec.title[currentLang]}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    navList.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-nav");
+        navigateTo(target, false);
+        closeSidebar();
+      });
+    });
+  }
+
+  function renderPlaceholder(sectionTitle) {
+    return `
+      <div class="section-header">
+        <div>
+          <div class="section-header__kicker">СБП «МАНУЛ»</div>
+          <h1 class="section-header__title">${sectionTitle}</h1>
+        </div>
+      </div>
+      <div class="placeholder-box">
+        <div class="placeholder-box__badge">${t("placeholderBadge")}</div>
+        <p class="placeholder-box__hint">${t("placeholderHint")}</p>
+      </div>
+    `;
+  }
+
+  function renderDocument(docKey, isStandalone) {
+    const doc = PORTAL_DATA.documents[docKey];
+    const sec = PORTAL_DATA.sections.find((s) => s.id === docKey);
+    const title = doc ? doc.title[currentLang] : sec.title[currentLang];
+
+    if (!doc) {
+      readerBanner.classList.add("hidden");
+      return renderPlaceholder(title);
+    }
+
+    if (isStandalone) {
+      readerBanner.classList.remove("hidden");
+      readerDocTitle.textContent = `${doc.docCode} — ${title}`;
+    } else {
+      readerBanner.classList.add("hidden");
+    }
+
+    return `
+      <div class="section-header">
+        <div>
+          <div class="section-header__kicker">${doc.docCode}</div>
+          <h1 class="section-header__title">${title}</h1>
+        </div>
+        ${
+          !isStandalone
+            ? `<button type="button" class="btn btn--ghost btn--sm" data-open-standalone="${docKey}">${t("openStandaloneBtn")}</button>`
+            : ""
+        }
+      </div>
+      <article class="doc-sheet">
+        <div class="doc-sheet__body">${doc.html[currentLang]}</div>
+        <div class="callout-rp">
+          <strong>${t("rpNoticeLabel")}</strong> ${t("rpNoticeText")}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderHome() {
+    readerBanner.classList.add("hidden");
+    const quickDocs = ["about", "rp-terms", "jurisdiction", "general-allowance"];
+
+    const quickCardsHtml = quickDocs
+      .map((key) => {
+        const doc = PORTAL_DATA.documents[key];
+        return `
+          <div class="card">
+            <div class="section-header__kicker">${doc.docCode}</div>
+            <h3 class="card__title">${doc.title[currentLang]}</h3>
+            <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn--ghost btn--sm" data-nav-doc="${key}">${currentLang === "ru" ? "Открыть раздел" : "Відкрити розділ"}</button>
+              <button type="button" class="btn btn--gold btn--sm" data-open-standalone="${key}">${currentLang === "ru" ? "Отдельно" : "Окремо"}</button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <section class="hero">
+        <div class="hero__winter-badge">❄ ${t("winterBadge")}</div>
+        <div class="hero__grid">
+          <div class="hero__logo-box" aria-hidden="true">
+            <svg viewBox="0 0 96 96" width="76" height="76" fill="none">
+              <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" stroke="currentColor" stroke-width="2.6" fill="rgba(212,175,55,0.12)" />
+              <polygon points="48,15 76,31 76,65 48,81 20,65 20,31" stroke="rgba(203,213,225,0.45)" stroke-width="1.4" />
+              <path d="M29 63L35 34L48 50L61 34L67 63" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="38" cy="44" r="2.4" fill="#f8fafc" />
+              <circle cx="58" cy="44" r="2.4" fill="#f8fafc" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="hero__title"><span>СБП</span> «МАНУЛ»</h1>
+            <p class="hero__lead">${t("heroLead")}</p>
+            <div class="hero__actions">
+              <button type="button" class="btn btn--gold" data-nav-doc="general-allowance">${t("heroBtnDocs")}</button>
+              <button type="button" class="btn btn--ghost" data-nav-doc="about">${t("heroBtnAbout")}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <div>
+          <div class="section-header__kicker">Документація</div>
+          <h2 class="section-header__title">${t("homeQuickDocsTitle")}</h2>
+        </div>
+      </div>
+      <div class="cards-grid">${quickCardsHtml}</div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <h3 class="card__title">${t("homeNewsTitle")}</h3>
+          <div class="placeholder-box__badge" style="font-size:0.82rem; padding:4px 12px;">${t("placeholderBadge")}</div>
+          <p class="card__text" style="margin-top:8px;">${t("placeholderHint")}</p>
+        </div>
+        <div class="card">
+          <h3 class="card__title">${t("homeLeaderTitle")}</h3>
+          <div class="placeholder-box__badge" style="font-size:0.82rem; padding:4px 12px;">${t("placeholderBadge")}</div>
+          <p class="card__text" style="margin-top:8px;">${t("placeholderHint")}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderView() {
+    viewContainer.classList.remove("view-enter");
+    void viewContainer.offsetWidth;
+
+    if (currentSection === "home") {
+      readerBanner.classList.add("hidden");
+      viewContainer.innerHTML = renderHome();
+    } else if (Object.prototype.hasOwnProperty.call(PORTAL_DATA.documents, currentSection)) {
+      viewContainer.innerHTML = renderDocument(currentSection, standaloneDocMode);
+    } else {
+      readerBanner.classList.add("hidden");
+      const sec = PORTAL_DATA.sections.find((s) => s.id === currentSection);
+      viewContainer.innerHTML = renderPlaceholder(sec ? sec.title[currentLang] : "");
+    }
+
+    viewContainer.classList.add("view-enter");
+    bindDynamicButtons();
+  }
+
+  function bindDynamicButtons() {
+    viewContainer.querySelectorAll("[data-nav-doc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigateTo(btn.getAttribute("data-nav-doc"), false);
+      });
+    });
+
+    viewContainer.querySelectorAll("[data-open-standalone]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigateTo(btn.getAttribute("data-open-standalone"), true);
+      });
+    });
+  }
+
+  function navigateTo(sectionId, isStandalone) {
+    currentSection = sectionId;
+    standaloneDocMode = Boolean(isStandalone);
+    renderNav();
+    renderView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang === "ru" ? "ru" : "uk";
+    localStorage.setItem(STORAGE_LANG_KEY, currentLang);
+    applyStaticTranslations();
+    renderNav();
+    renderView();
+    if (docSearchInput.value.trim()) {
+      runSearch(docSearchInput.value);
+    }
+  }
+
+  function stripTags(html) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+  }
+
+  function runSearch(rawQuery) {
+    const q = rawQuery.trim().toLowerCase();
+    if (!q) {
+      searchResults.classList.add("hidden");
+      searchResults.innerHTML = "";
+      return;
+    }
+
+    const matches = [];
+    Object.entries(PORTAL_DATA.documents).forEach(([key, doc]) => {
+      const title = doc.title[currentLang];
+      const plain = stripTags(doc.html[currentLang]);
+      if (title.toLowerCase().includes(q) || plain.toLowerCase().includes(q)) {
+        const idx = plain.toLowerCase().indexOf(q);
+        const snippet = idx >= 0 ? plain.slice(Math.max(0, idx - 32), idx + 68) + "..." : plain.slice(0, 80) + "...";
+        matches.push({ key, title, snippet });
+      }
+    });
+
+    searchResults.classList.remove("hidden");
+    if (!matches.length) {
+      searchResults.innerHTML = `<div style="padding:6px; color:var(--text-muted); font-size:0.84rem;">${t("noSearchResults")}</div>`;
+      return;
+    }
+
+    searchResults.innerHTML = matches
+      .map(
+        (m) => `
+        <button type="button" class="search-result-item" data-search-key="${m.key}">
+          <strong>${m.title}</strong>
+          <small>${m.snippet}</small>
+        </button>
+      `
+      )
+      .join("");
+
+    searchResults.querySelectorAll("[data-search-key]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigateTo(btn.getAttribute("data-search-key"), true);
+        closeSidebar();
+      });
+    });
+  }
+
+  function openSidebar() {
+    sidebar.classList.add("is-open");
+    burgerBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove("is-open");
+    burgerBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function buildGarland() {
+    const garland = document.getElementById("garland");
+    if (!garland) return;
+    const count = Math.max(12, Math.floor(window.innerWidth / 58));
+    const types = ["bulb--gold", "bulb--silver", "bulb--ice"];
+    garland.innerHTML = Array.from({ length: count }, (_, i) => {
+      const cls = types[i % types.length];
+      return `<span class="bulb ${cls}"></span>`;
+    }).join("");
+  }
+
+  function initSnow() {
+    const canvas = document.getElementById("snowCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const flakes = Array.from({ length: Math.min(65, Math.floor(width / 24)) }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.2 + 0.8,
+      speedY: Math.random() * 0.8 + 0.35,
+      drift: Math.random() * 0.6 - 0.3,
+      alpha: Math.random() * 0.55 + 0.2
+    }));
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      buildGarland();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flakes) {
+        f.y += f.speedY;
+        f.x += f.drift + Math.sin(f.y * 0.015) * 0.25;
+        if (f.y > height) {
+          f.y = -6;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(226, 232, 240, ${f.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", resize);
+    tick();
+  }
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+  });
+
+  document.querySelectorAll("[data-nav='home']").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateTo("home", false);
+    });
+  });
+
+  burgerBtn.addEventListener("click", openSidebar);
+  sidebarClose.addEventListener("click", closeSidebar);
+
+  docSearchInput.addEventListener("input", (e) => runSearch(e.target.value));
+  clearSearchBtn.addEventListener("click", () => {
+    docSearchInput.value = "";
+    runSearch("");
+  });
+
+  exitReaderBtn.addEventListener("click", () => {
+    standaloneDocMode = false;
+    renderView();
+  });
+
+  printDocBtn.addEventListener("click", () => window.print());
+
+  window.addEventListener("scroll", () => {
+    scrollTopBtn.classList.toggle("is-visible", window.scrollY > 280);
+  });
+
+  scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("load", () => {
+    const preloader = document.getElementById("preloader");
+    if (preloader) preloader.classList.add("is-hidden");
+  });
+
+  applyStaticTranslations();
+  renderNav();
+  renderView();
+  buildGarland();
+  initSnow();
+})();
+
+  </script>
+</body>
+</html>
